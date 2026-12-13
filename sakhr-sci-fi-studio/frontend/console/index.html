@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAKHR Sci-Fi Studio — Operator Console</title>
+  <link rel="stylesheet" href="/console/static/styles.css" />
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">M4</span>
+      <div>
+        <h1>SAKHR Sci-Fi Studio Console</h1>
+        <p class="subtitle">Create • Continuity • Video/SRT QA • GPU Export • Sandbox Eng</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="inline-field" title="Human operator identifier for approval gates">
+        <span class="meta">Operator</span>
+        <input id="operatorIdInput" type="text" value="studio_operator" minlength="2" maxlength="80" aria-label="Operator ID" />
+      </label>
+      <button id="refreshBtn" class="btn btn-secondary" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card full">
+      <h2>Create Movie &amp; Run Pipeline</h2>
+      <form id="createMovieForm" class="form-grid">
+        <label class="field">
+          <span>Movie Title</span>
+          <input id="movieTitleInput" type="text" required minlength="2" maxlength="140" placeholder="e.g. Echoes of Kepler-186f" />
+        </label>
+        <label class="field">
+          <span>Target Format</span>
+          <select id="targetFormatSelect">
+            <option value="short_film" selected>Short Film</option>
+            <option value="youtube_short">YouTube Short</option>
+            <option value="episodic_pilot">Episodic Pilot</option>
+            <option value="explainer">Explainer</option>
+          </select>
+        </label>
+        <div class="field duration-group">
+          <span>Target Duration</span>
+          <div class="duration-inputs">
+            <input id="durationValueInput" type="number" min="1" max="3600" value="24" required />
+            <select id="durationUnitSelect" aria-label="Duration Unit">
+              <option value="seconds" selected>Seconds</option>
+              <option value="minutes">Minutes</option>
+            </select>
+          </div>
+        </div>
+        <label class="field toggle-field">
+          <input id="commercialRequiredToggle" type="checkbox" checked />
+          <span>Commercial License Required</span>
+        </label>
+        <label class="field full-span">
+          <span>Sci-Fi Prompt / Brief</span>
+          <textarea id="moviePromptInput" rows="3" required minlength="10" maxlength="3000" placeholder="Describe the sci-fi premise, setting, characters, and tone..."></textarea>
+        </label>
+        <div class="actions full-span">
+          <button id="generateBlueprintBtn" class="btn btn-primary" type="button">Generate Blueprint</button>
+          <button id="produceBundleBtn" class="btn btn-approve" type="button">Produce Full Video Bundle</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card full">
+      <h2>QA &amp; Production Approval Queue</h2>
+      <div id="approvalQueue" class="stack">Loading…</div>
+    </section>
+
+    <section class="card">
+      <h2>Projects &amp; Continuity Inspector</h2>
+      <div id="projectsList" class="stack">Loading…</div>
+      <div id="projectInspector" class="inspector-box">
+        <div class="meta">Select a project above to inspect Characters, Environments, Scenes, Shots, and Continuity refs.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bundles, Media Preview &amp; GPU Export</h2>
+      <div id="bundlesList" class="stack">Loading…</div>
+    </section>
+
+    <section class="card full">
+      <h2>Model Registry &amp; Quota Usage</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model ID</th>
+              <th>Modality</th>
+              <th>License</th>
+              <th>Commercial</th>
+              <th>VRAM (GB)</th>
+              <th>M2 Local</th>
+              <th>Usage</th>
+            </tr>
+          </thead>
+          <tbody id="modelsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card full">
+      <details id="engAgentPanel" class="collapsible">
+        <summary>
+          <span>Sandboxed Eng Agent — Repo Inspector &amp; Patch Proposals</span>
+          <span class="pill warn">Read-Only + Approval-Gated</span>
+        </summary>
+        <div class="eng-body">
+          <div class="eng-controls">
+            <input id="engDirInput" type="text" value="." placeholder="Relative dir (e.g. api, core)" aria-label="Relative repository directory" />
+            <button id="engListFilesBtn" class="btn btn-secondary" type="button">Inspect Repo Files</button>
+            <button id="engLoadProposalsBtn" class="btn btn-secondary" type="button">Load Patch Proposals</button>
+          </div>
+          <div class="eng-grid">
+            <div class="eng-pane">
+              <h3>Allow-Listed Files</h3>
+              <div id="engFilesList" class="file-list meta">Expand and click "Inspect Repo Files" to browse allow-listed source files.</div>
+            </div>
+            <div class="eng-pane">
+              <h3 id="engFileTitle">Source Viewer</h3>
+              <pre id="engFileViewer" class="code-viewer">Select an allow-listed file to inspect its contents.</pre>
+            </div>
+          </div>
+          <div class="eng-proposals">
+            <h3>Code Patch Proposals</h3>
+            <div id="engProposalsList" class="stack meta">No patch proposals loaded yet.</div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script type="module" src="/console/static/app.js"></script>
+</body>
+</html>

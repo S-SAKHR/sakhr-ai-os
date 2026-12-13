@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAKHR YouTube Manager — Operator Console</title>
+  <link rel="stylesheet" href="/console/static/styles.css" />
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">M4</span>
+      <div>
+        <h1>SAKHR YouTube Manager Console</h1>
+        <p class="subtitle">Sandbox OAuth • Trends &amp; Strategy • Studio Bridge • Approval Center • Learning</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="inline-field" title="Human operator identifier for approval gates">
+        <span class="meta">Operator</span>
+        <input id="operatorIdInput" type="text" value="channel_operator" minlength="2" maxlength="80" aria-label="Operator ID" />
+      </label>
+      <select id="channelSelect" aria-label="Channel Switcher"></select>
+      <button id="refreshBtn" class="btn" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Quick Channel Setup (Sandbox OAuth)</h2>
+      <form id="channelSetupForm" class="stack">
+        <label class="field">
+          <span>Channel Title</span>
+          <input id="channelTitleInput" type="text" required minlength="1" maxlength="160" placeholder="e.g. Nexus Sci-Fi Chronicles" />
+        </label>
+        <label class="field">
+          <span>Channel Handle</span>
+          <input id="channelHandleInput" type="text" required minlength="2" maxlength="100" placeholder="e.g. @nexus_scifi" />
+        </label>
+        <div class="actions">
+          <button id="connectChannelBtn" class="btn btn-primary" type="submit">Connect Sandbox Channel</button>
+        </div>
+        <div class="meta">Runs OAuth CSRF start/callback flow with encrypted TokenVault storage (`YOUTUBE_LIVE_MODE=false`).</div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Trend &amp; Strategy Lab</h2>
+      <form id="trendLabForm" class="stack">
+        <label class="field">
+          <span>Niche / Topic Seed</span>
+          <input id="seedDomainInput" type="text" required minlength="3" maxlength="160" placeholder="e.g. hard sci-fi orbital mystery" />
+        </label>
+        <div class="row-2">
+          <label class="field">
+            <span>Target Format</span>
+            <select id="strategyFormatSelect">
+              <option value="short_film" selected>Short Film</option>
+              <option value="youtube_short">YouTube Short</option>
+              <option value="episodic_pilot">Episodic Pilot</option>
+              <option value="explainer">Explainer</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Duration (sec)</span>
+            <input id="strategyDurationInput" type="number" min="15" max="3600" value="24" required />
+          </label>
+        </div>
+        <div class="row-2">
+          <label class="field">
+            <span>Stage Privacy</span>
+            <select id="stagePrivacySelect">
+              <option value="private" selected>Private (Safe Default)</option>
+              <option value="unlisted">Unlisted</option>
+              <option value="public">Public (Approval-Gated)</option>
+            </select>
+          </label>
+          <label class="field toggle-field">
+            <input id="stageScheduleToggle" type="checkbox" checked />
+            <span>Auto-Allocate Schedule Slot</span>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="discoverTrendsBtn" class="btn btn-primary" type="submit">Discover Trends &amp; Strategy</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card full">
+      <div class="row">
+        <h2>Topic Signals &amp; Strategy Cards</h2>
+        <span class="meta">Click a topic card to pre-fill Niche, or Produce &amp; Stage Video directly to Studio</span>
+      </div>
+      <div id="trendsList" class="card-grid"></div>
+      <div id="strategiesList" class="stack" style="margin-top:0.85rem;">Loading…</div>
+      <details class="collapsible" style="margin-top:0.85rem;">
+        <summary>Manual Produce &amp; Stage Video (Custom Brief → Studio → Approval Center)</summary>
+        <form id="manualStageForm" class="stack" style="margin-top:0.65rem;">
+          <label class="field">
+            <span>Video Working Title</span>
+            <input id="manualTitleInput" type="text" required minlength="3" maxlength="140" placeholder="e.g. Signal From Europa" />
+          </label>
+          <label class="field">
+            <span>Studio Production Prompt</span>
+            <textarea id="manualPromptInput" rows="2" required minlength="20" maxlength="3000" placeholder="Describe visual scenes, characters, and scientific mystery..."></textarea>
+          </label>
+          <div class="actions">
+            <button id="manualStageBtn" class="btn btn-approve" type="submit">Produce &amp; Stage Video</button>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <section class="card full">
+      <h2>Human Approval Center (Channel-Scoped)</h2>
+      <div id="approvalCenter" class="stack">Loading…</div>
+    </section>
+
+    <section class="card">
+      <h2>Channel Quota Ledger</h2>
+      <div id="quotaBars" class="stack">Loading…</div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Cohort Learning Insights</h2>
+        <div class="actions" style="margin-top:0;">
+          <button id="ingestAnalyticsBtn" class="btn btn-sm" type="button">Ingest Sandbox Analytics</button>
+          <button id="runLearningBtn" class="btn btn-primary btn-sm" type="button">Run Learning Cycle</button>
+        </div>
+      </div>
+      <div id="analyticsSummary" class="meta" style="margin-bottom:0.5rem;"></div>
+      <div id="learningPanel" class="stack">Loading…</div>
+    </section>
+
+    <section class="card full">
+      <h2>Publishing Schedule &amp; Records</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Record ID</th>
+              <th>Title</th>
+              <th>Privacy</th>
+              <th>Scheduled At</th>
+              <th>Status</th>
+              <th>Video ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/console/static/app.js"></script>
+</body>
+</html>

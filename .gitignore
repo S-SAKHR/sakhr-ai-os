@@ -1,0 +1,43 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases & generated media
+*.db
+*.sqlite
+*.sqlite3
+media/renders/*
+media/temp/*
+!media/**/.gitkeep
+sakhr-sci-fi-studio/storage/
+sakhr-youtube-manager/storage/
+
+# Frontend (Next.js)
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/.env.local
+*.tsbuildinfo
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

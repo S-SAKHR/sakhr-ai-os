@@ -1,0 +1,119 @@
+services:
+  - type: web
+    name: sakhr-sci-fi-studio
+    runtime: docker
+    rootDir: sakhr-sci-fi-studio
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: STUDIO_ENV
+        value: production
+      - key: STUDIO_LOG_LEVEL
+        value: INFO
+      - key: STUDIO_LLM_PROVIDER
+        value: mock
+      - key: STORAGE_BACKEND
+        value: postgres
+      - key: STUDIO_POSTGRES_DSN
+        sync: false
+      - key: SAKHR_REQUIRE_AUTH
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AUTH_BOOTSTRAP_SECRET
+        sync: false
+      - key: OPERATOR_USERNAME
+        value: operator
+      - key: OPERATOR_PASSWORD_HASH
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://your-sakhr-web.vercel.app,http://localhost:3000
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: HF_API_TOKEN
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+
+  - type: web
+    name: sakhr-youtube-manager
+    runtime: docker
+    rootDir: sakhr-youtube-manager
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: YM_ENV
+        value: production
+      - key: YM_LOG_LEVEL
+        value: INFO
+      - key: YM_LLM_PROVIDER
+        value: mock
+      - key: STORAGE_BACKEND
+        value: postgres
+      - key: YM_POSTGRES_DSN
+        sync: false
+      - key: YM_STUDIO_BASE_URL
+        fromService:
+          type: web
+          name: sakhr-sci-fi-studio
+          property: hostport
+      - key: YOUTUBE_LIVE_MODE
+        value: "false"
+      - key: YM_YOUTUBE_LIVE_PUBLISH_ENABLED
+        value: "false"
+      - key: YM_TOKEN_VAULT_KEY
+        sync: false
+      - key: YM_YOUTUBE_CLIENT_ID
+        sync: false
+      - key: YM_YOUTUBE_CLIENT_SECRET
+        sync: false
+      - key: SAKHR_REQUIRE_AUTH
+        value: "true"
+      - key: JWT_SECRET
+        sync: false
+      - key: AUTH_BOOTSTRAP_SECRET
+        sync: false
+      - key: OPERATOR_USERNAME
+        value: operator
+      - key: OPERATOR_PASSWORD_HASH
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://your-sakhr-web.vercel.app,http://localhost:3000
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: HF_API_TOKEN
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
