@@ -1,7 +1,25 @@
 services:
   - type: web
-    name: sakhr-ai-os-api
+    name: sakhr-sci-fi-studio-api
     runtime: python
+    rootDir: sakhr-sci-fi-studio
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: STORAGE_BACKEND
+        value: postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+
+  - type: web
+    name: sakhr-youtube-manager-api
+    runtime: python
+    rootDir: sakhr-youtube-manager
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn api.app:app --host 0.0.0.0 --port $PORT
